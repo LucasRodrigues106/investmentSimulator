@@ -1,0 +1,185 @@
+/* You can add global styles to this file, and also import other style files */
+body {
+  margin: 0;
+  background-color: #333;
+}
+
+.chat-message p {
+  margin: 0 0 1rem;
+}
+
+.chat-message ul,
+.chat-message ol {
+  margin: 0.5rem 0 1rem;
+  padding-inline-start: 1.5rem;
+}
+
+.chat-message li + li {
+  margin-top: 0.35rem;
+}
+
+.chat-message h1,
+.chat-message h2,
+.chat-message h3,
+.chat-message h4 {
+  margin: 1.25rem 0 0.6rem;
+  line-height: 1.3;
+}
+
+.chat-message blockquote {
+  margin: 1rem 0;
+  padding: 0.25rem 1rem;
+  border-left: 3px solid #aaa;
+  color: #ddd;
+}
+
+.chat-message pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: #222;
+}
+
+.chat-message table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.chat-message th,
+.chat-message td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #777;
+  text-align: left;
+}
+
+.scenario-summary {
+  border-left: 4px solid #74c69d;
+  background: linear-gradient(135deg, #303f3b, #292f38 68%);
+}
+
+.required-contribution-highlight {
+  border-color: #527b65 !important;
+  background: linear-gradient(110deg, #244b3b, #292f38) !important;
+}
+
+.required-contribution-highlight dt {
+  color: #bce7cf;
+  font-weight: 600;
+}
+
+.required-contribution-highlight dd {
+  color: #d7f3e2;
+  font-size: 1.35rem;
+}
+
+.required-contribution-highlight dd span {
+  color: #bce7cf;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.scenario-index {
+  display: inline-block;
+  margin-bottom: 7px;
+  color: #74c69d;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.comparison-table .scenario-group-heading {
+  height: 38px;
+  min-width: 210px;
+  max-width: 260px;
+  overflow: hidden;
+  border-left: 0;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.comparison-table .scenario-group-start {
+  border-left: 0;
+}
+
+.comparison-table th,
+.comparison-table td {
+  border-right: 1px solid #4b5664;
+  text-align: center;
+}
+
+.comparison-table tbody td {
+  text-align: center;
+}
+
+.comparison-table thead th {
+  text-align: center;
+}
+
+.comparison-table .shared-investment-column {
+  border-right: 1px solid #4b5664;
+}
+
+.chart-container {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 300px;
+  margin-bottom: 18px;
+  border: 1px solid #414854;
+  border-radius: 8px;
+  background: #292f38;
+}
+
+.chart-note {
+  margin: -8px 0 0;
+  color: #aeb8c5;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.chart-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.chart-heading h3 {
+  margin: 0;
+}
+
+.chart-period-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #46515e;
+  border-radius: 8px;
+  background: #20252c;
+}
+
+.chart-period-toggle button {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #c4cbd4;
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.chart-period-toggle button.is-active {
+  background: #40916c;
+  color: #fff;
+}
+
+.chart-period-toggle button:focus-visible {
+  outline: 2px solid #74c69d;
+  outline-offset: 2px;
+}

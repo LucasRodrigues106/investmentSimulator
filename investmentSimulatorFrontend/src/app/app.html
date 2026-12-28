@@ -1,0 +1,270 @@
+<main class="main">
+  <div class="chat-layout">
+    <aside class="conversation-sidebar" aria-label="Conversas salvas">
+      <div class="sidebar-heading">
+        <h2>Conversas</h2>
+        <button
+          class="new-conversation-button"
+          type="button"
+          [disabled]="loading()"
+          (click)="startNewConversation()"
+        >
+          + Nova
+        </button>
+      </div>
+      <nav class="conversation-list" aria-label="Lista de conversas">
+        @if (savedConversations().length === 0) {
+          <p class="sidebar-empty">As conversas salvas aparecerão aqui.</p>
+        }
+        @for (conversation of savedConversations(); track conversation.id) {
+          <button
+            class="conversation-item"
+            [class.is-active]="activeConversationId() === conversation.id"
+            [attr.aria-current]="activeConversationId() === conversation.id ? 'page' : null"
+            [disabled]="loading()"
+            type="button"
+            (click)="openConversation(conversation.id)"
+          >
+            <span class="conversation-title">{{ conversation.title }}</span>
+            <small>{{ formatConversationDate(conversation.updatedAt) }}</small>
+          </button>
+        }
+      </nav>
+    </aside>
+
+    <section class="chat-shell" aria-label="Chat do simulador de investimentos">
+      <header class="chat-header">
+        <div>
+          <h1>Simulador de investimentos</h1>
+          <p>Converse para simular e comparar cenários.</p>
+        </div>
+      </header>
+
+      <div #conversationView class="conversation" aria-live="polite">
+        @if (messages().length === 0) {
+          <div class="empty-state">
+            <h2>Como posso ajudar?</h2>
+            <p>Ex.: “Compare R$ 1.000 iniciais por 5 anos com taxas de 5% e 8% ao ano.”</p>
+          </div>
+        }
+
+        @for (message of messages(); track $index) {
+          <article class="message" [class.user-message]="message.role === 'user'">
+            <div class="message-label">
+              {{ message.role === 'user' ? 'Você' : 'Assistente' }}
+            </div>
+            <div class="message-content chat-message" [innerHTML]="message.html"></div>
+
+            @if (message.chartOption; as chartOption) {
+              <section class="result-card chart-result" aria-label="Gráfico solicitado">
+                <div class="chart-heading">
+                  <h3>{{ message.chartTitle }}</h3>
+                  <div
+                    class="chart-period-toggle"
+                    role="group"
+                    aria-label="Agrupar dados do gráfico"
+                  >
+                    <button
+                      type="button"
+                      [class.is-active]="message.chartGranularity === 'month'"
+                      [attr.aria-pressed]="message.chartGranularity === 'month'"
+                      (click)="setChartGranularity($index, 'month')"
+                    >
+                      Por mês
+                    </button>
+                    <button
+                      type="button"
+                      [class.is-active]="message.chartGranularity === 'year'"
+                      [attr.aria-pressed]="message.chartGranularity === 'year'"
+                      (click)="setChartGranularity($index, 'year')"
+                    >
+                      Por ano
+                    </button>
+                  </div>
+                </div>
+                <div
+                  class="chart-container"
+                  [appEchart]="chartOption"
+                  role="img"
+                  aria-label="Gráfico dos resultados da simulação"
+                ></div>
+                @if (message.chartData?.history?.length) {
+                  <p class="chart-note">
+                    Cada curva termina no prazo da própria simulação; os cenários de prazo menor não
+                    são projetados além do período calculado.
+                  </p>
+                }
+              </section>
+            }
+
+            @if (message.simulation; as simulation) {
+              <section class="result-card" aria-label="Resultado da simulação">
+                <h3>Resultado</h3>
+                <dl
+                  class="result-summary"
+                  [class.required-contribution-results]="message.intent === 'required_contribution'"
+                >
+                  @if (message.intent === 'required_contribution') {
+                    <div class="required-contribution-highlight">
+                      <dt>Aporte mensal necessário</dt>
+                      <dd>
+                        {{ formatBrl(simulation.monthly_contribution) }}
+                        <span>/ mês</span>
+                      </dd>
+                    </div>
+                  }
+                  <div>
+                    <dt>Saldo final</dt>
+                    <dd>
+                      {{ formatBrl(simulation.final_balance ?? simulation.projected_balance) }}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Total investido</dt>
+                    <dd>{{ formatBrl(simulation.total_invested) }}</dd>
+                  </div>
+                  <div>
+                    <dt>Rendimento</dt>
+                    <dd>{{ formatBrl(simulation.total_return) }}</dd>
+                  </div>
+                  @if (simulation.months_to_target !== undefined) {
+                    <div>
+                      <dt>Prazo até a meta</dt>
+                      <dd>{{ simulation.months_to_target }} meses</dd>
+                    </div>
+                  }
+                </dl>
+                @if (simulation.monthly_balances; as monthlyBalances) {
+                  <div class="table-scroll">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Mês</th>
+                          <th>Total investido</th>
+                          <th>Saldo</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        @for (month of monthlyBalances; track month.month) {
+                          <tr>
+                            <td>{{ month.month }}</td>
+                            <td>{{ formatBrl(month.invested_amount) }}</td>
+                            <td>{{ formatBrl(month.balance) }}</td>
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                }
+              </section>
+            }
+
+            @if (message.scenarios; as scenarios) {
+              <section class="result-card comparison-card" aria-label="Comparação dos cenários">
+                <h3>Comparação dos cenários</h3>
+                <div class="scenario-summaries">
+                  @for (scenario of scenarios; track $index) {
+                    <article class="scenario-summary">
+                      <span class="scenario-index">Cenário {{ $index + 1 }}</span>
+                      <h4>{{ scenario.name }}</h4>
+                      <p>Aporte inicial: {{ formatBrl(scenario.initial_amount) }}</p>
+                      <p>Aporte mensal: {{ formatBrl(scenario.monthly_contribution) }}</p>
+                      <p>Rentabilidade: {{ scenario.annual_return_percent }}% ao ano</p>
+                      <p>Prazo: {{ scenario.years }} anos</p>
+                      <p>Total investido: {{ formatBrl(scenario.total_invested) }}</p>
+                      <p>Rendimento: {{ formatBrl(scenario.total_return) }}</p>
+                      <strong>Saldo final: {{ formatBrl(scenario.final_balance) }}</strong>
+                    </article>
+                  }
+                </div>
+
+                @if (message.comparisonRows; as rows) {
+                  <h4 class="monthly-heading">Evolução mês a mês</h4>
+                  <div class="table-scroll">
+                    <table class="comparison-table">
+                      <thead>
+                        <tr>
+                          <th rowspan="2">Mês</th>
+                          @if (message.sharedInvestmentAmounts) {
+                            <th class="shared-investment-column" rowspan="2">Total investido</th>
+                          }
+                          @for (scenario of scenarios; track $index) {
+                            <th
+                              class="scenario-group-heading scenario-group-start"
+                              [attr.colspan]="message.sharedInvestmentAmounts ? 1 : 2"
+                            >
+                              Cenário {{ $index + 1 }} · {{ scenario.name }}
+                            </th>
+                          }
+                          @if (scenarios.length === 2) {
+                            <th rowspan="2">Diferença de saldo (2 − 1)</th>
+                          }
+                        </tr>
+                        <tr>
+                          @for (scenario of scenarios; track $index) {
+                            @if (message.sharedInvestmentAmounts) {
+                              <th class="scenario-group-start">Saldo</th>
+                            } @else {
+                              <th class="scenario-group-start">Investido</th>
+                              <th>Saldo</th>
+                            }
+                          }
+                        </tr>
+                      </thead>
+                      <tbody>
+                        @for (row of rows; track row.month) {
+                          <tr>
+                            <td>{{ row.month }}</td>
+                            @if (message.sharedInvestmentAmounts) {
+                              <td class="shared-investment-column">
+                                {{ formatBrl(row.investedAmount) }}
+                              </td>
+                            }
+                            @for (value of row.values; track $index) {
+                              @if (!message.sharedInvestmentAmounts) {
+                                <td class="scenario-group-start">
+                                  {{ formatBrl(value.investedAmount) }}
+                                </td>
+                              }
+                              <td>{{ formatBrl(value.balance) }}</td>
+                            }
+                            @if (scenarios.length === 2) {
+                              <td>{{ formatBrl(row.balanceDifference) }}</td>
+                            }
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                }
+              </section>
+            }
+          </article>
+        }
+
+        @if (loading()) {
+          <div class="loading-message" role="status">Pensando...</div>
+        }
+      </div>
+
+      <form class="composer" (ngSubmit)="sendMessage()">
+        <textarea
+          name="message"
+          [(ngModel)]="draft"
+          (keydown)="handleComposerKeydown($event)"
+          placeholder="Escreva sua pergunta..."
+          aria-label="Mensagem"
+          rows="2"
+          maxlength="4000"
+          [disabled]="loading()"
+        ></textarea>
+        <button type="submit" [disabled]="loading() || !draft.trim()">
+          {{ loading() ? 'Enviando...' : 'Enviar' }}
+        </button>
+        <small>Enter para enviar · Shift + Enter para nova linha</small>
+      </form>
+    </section>
+  </div>
+</main>
+
+<router-outlet />

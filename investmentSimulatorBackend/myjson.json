@@ -1,0 +1,397 @@
+{
+    "firstReponse": {
+        "answer": {
+            "messages": [
+                {
+                    "role": "user",
+                    "content": "Quero investir R$ 100 mil durante cinco anos, com uma rentabilidade de 12% ao ano."
+                },
+                {
+                    "role": "assistant",
+                    "content": "Entendi que você quer investir R$ 100.000,00 por 5 anos, com uma rentabilidade anual de 12 %. Para oferecer uma simulação mais útil, preciso de alguns detalhes extras:\n\n1. **Como será a composição da rentabilidade?**  \n   - Anual (juros compostos uma vez por ano)?  \n   - Mensal ou outro período (caso queira mais detalhes de fluxo)?\n\n2. **Você pretende fazer aportes adicionais ao longo dos anos ou será apenas esse valor inicial?**\n\n3. **Há impostos ou taxas que devem ser considerados na rentabilidade final?**  \n   - Ex.: IR sobre renda fixa, taxas de custódia, etc.\n\n4. **Você gostaria de saber apenas o valor futuro (montante final), ou também detalhes de fluxo de caixa, distribuição de rendimentos, etc.?**\n\nCom essas informações, poderei mostrar como calcular o resultado esperado sem inventar números. Por favor, me informe os detalhes que considerar relevantes!"
+                },
+                {
+                    "role": "user",
+                    "content": "Juros Compostos, por enquanto somente esse valor, desconsidere impostos, eu gostaria dos detalhes"
+                }
+            ]
+        },
+        "response": {
+            "status": "calculated",
+            "intent": "simulate_balance",
+            "reply": "O saldo projetado ao fim do período é R$ 176.234,17.",
+            "simulation": {
+                "initial_amount": 100000,
+                "monthly_contribution": 0,
+                "annual_return_percent": 12,
+                "years": 5,
+                "total_invested": 100000,
+                "final_balance": 176234.17,
+                "total_return": 76234.17,
+                "monthly_balances": [
+                    {
+                        "month": 1,
+                        "invested_amount": 100000,
+                        "balance": 100948.88
+                    },
+                    {
+                        "month": 2,
+                        "invested_amount": 100000,
+                        "balance": 101906.76
+                    },
+                    {
+                        "month": 3,
+                        "invested_amount": 100000,
+                        "balance": 102873.73
+                    },
+                    {
+                        "month": 4,
+                        "invested_amount": 100000,
+                        "balance": 103849.88
+                    },
+                    {
+                        "month": 5,
+                        "invested_amount": 100000,
+                        "balance": 104835.29
+                    },
+                    {
+                        "month": 6,
+                        "invested_amount": 100000,
+                        "balance": 105830.05
+                    },
+                    {
+                        "month": 7,
+                        "invested_amount": 100000,
+                        "balance": 106834.25
+                    },
+                    {
+                        "month": 8,
+                        "invested_amount": 100000,
+                        "balance": 107847.98
+                    },
+                    {
+                        "month": 9,
+                        "invested_amount": 100000,
+                        "balance": 108871.33
+                    },
+                    {
+                        "month": 10,
+                        "invested_amount": 100000,
+                        "balance": 109904.38
+                    },
+                    {
+                        "month": 11,
+                        "invested_amount": 100000,
+                        "balance": 110947.24
+                    },
+                    {
+                        "month": 12,
+                        "invested_amount": 100000,
+                        "balance": 112000
+                    },
+                    {
+                        "month": 13,
+                        "invested_amount": 100000,
+                        "balance": 113062.74
+                    },
+                    {
+                        "month": 14,
+                        "invested_amount": 100000,
+                        "balance": 114135.57
+                    },
+                    {
+                        "month": 15,
+                        "invested_amount": 100000,
+                        "balance": 115218.58
+                    },
+                    {
+                        "month": 16,
+                        "invested_amount": 100000,
+                        "balance": 116311.87
+                    },
+                    {
+                        "month": 17,
+                        "invested_amount": 100000,
+                        "balance": 117415.53
+                    },
+                    {
+                        "month": 18,
+                        "invested_amount": 100000,
+                        "balance": 118529.66
+                    },
+                    {
+                        "month": 19,
+                        "invested_amount": 100000,
+                        "balance": 119654.36
+                    },
+                    {
+                        "month": 20,
+                        "invested_amount": 100000,
+                        "balance": 120789.74
+                    },
+                    {
+                        "month": 21,
+                        "invested_amount": 100000,
+                        "balance": 121935.89
+                    },
+                    {
+                        "month": 22,
+                        "invested_amount": 100000,
+                        "balance": 123092.91
+                    },
+                    {
+                        "month": 23,
+                        "invested_amount": 100000,
+                        "balance": 124260.91
+                    },
+                    {
+                        "month": 24,
+                        "invested_amount": 100000,
+                        "balance": 125440
+                    },
+                    {
+                        "month": 25,
+                        "invested_amount": 100000,
+                        "balance": 126630.27
+                    },
+                    {
+                        "month": 26,
+                        "invested_amount": 100000,
+                        "balance": 127831.84
+                    },
+                    {
+                        "month": 27,
+                        "invested_amount": 100000,
+                        "balance": 129044.81
+                    },
+                    {
+                        "month": 28,
+                        "invested_amount": 100000,
+                        "balance": 130269.29
+                    },
+                    {
+                        "month": 29,
+                        "invested_amount": 100000,
+                        "balance": 131505.39
+                    },
+                    {
+                        "month": 30,
+                        "invested_amount": 100000,
+                        "balance": 132753.22
+                    },
+                    {
+                        "month": 31,
+                        "invested_amount": 100000,
+                        "balance": 134012.89
+                    },
+                    {
+                        "month": 32,
+                        "invested_amount": 100000,
+                        "balance": 135284.51
+                    },
+                    {
+                        "month": 33,
+                        "invested_amount": 100000,
+                        "balance": 136568.19
+                    },
+                    {
+                        "month": 34,
+                        "invested_amount": 100000,
+                        "balance": 137864.06
+                    },
+                    {
+                        "month": 35,
+                        "invested_amount": 100000,
+                        "balance": 139172.22
+                    },
+                    {
+                        "month": 36,
+                        "invested_amount": 100000,
+                        "balance": 140492.8
+                    },
+                    {
+                        "month": 37,
+                        "invested_amount": 100000,
+                        "balance": 141825.91
+                    },
+                    {
+                        "month": 38,
+                        "invested_amount": 100000,
+                        "balance": 143171.66
+                    },
+                    {
+                        "month": 39,
+                        "invested_amount": 100000,
+                        "balance": 144530.19
+                    },
+                    {
+                        "month": 40,
+                        "invested_amount": 100000,
+                        "balance": 145901.61
+                    },
+                    {
+                        "month": 41,
+                        "invested_amount": 100000,
+                        "balance": 147286.04
+                    },
+                    {
+                        "month": 42,
+                        "invested_amount": 100000,
+                        "balance": 148683.6
+                    },
+                    {
+                        "month": 43,
+                        "invested_amount": 100000,
+                        "balance": 150094.43
+                    },
+                    {
+                        "month": 44,
+                        "invested_amount": 100000,
+                        "balance": 151518.65
+                    },
+                    {
+                        "month": 45,
+                        "invested_amount": 100000,
+                        "balance": 152956.38
+                    },
+                    {
+                        "month": 46,
+                        "invested_amount": 100000,
+                        "balance": 154407.75
+                    },
+                    {
+                        "month": 47,
+                        "invested_amount": 100000,
+                        "balance": 155872.89
+                    },
+                    {
+                        "month": 48,
+                        "invested_amount": 100000,
+                        "balance": 157351.94
+                    },
+                    {
+                        "month": 49,
+                        "invested_amount": 100000,
+                        "balance": 158845.02
+                    },
+                    {
+                        "month": 50,
+                        "invested_amount": 100000,
+                        "balance": 160352.26
+                    },
+                    {
+                        "month": 51,
+                        "invested_amount": 100000,
+                        "balance": 161873.81
+                    },
+                    {
+                        "month": 52,
+                        "invested_amount": 100000,
+                        "balance": 163409.8
+                    },
+                    {
+                        "month": 53,
+                        "invested_amount": 100000,
+                        "balance": 164960.36
+                    },
+                    {
+                        "month": 54,
+                        "invested_amount": 100000,
+                        "balance": 166525.64
+                    },
+                    {
+                        "month": 55,
+                        "invested_amount": 100000,
+                        "balance": 168105.76
+                    },
+                    {
+                        "month": 56,
+                        "invested_amount": 100000,
+                        "balance": 169700.88
+                    },
+                    {
+                        "month": 57,
+                        "invested_amount": 100000,
+                        "balance": 171311.14
+                    },
+                    {
+                        "month": 58,
+                        "invested_amount": 100000,
+                        "balance": 172936.68
+                    },
+                    {
+                        "month": 59,
+                        "invested_amount": 100000,
+                        "balance": 174577.64
+                    },
+                    {
+                        "month": 60,
+                        "invested_amount": 100000,
+                        "balance": 176234.17
+                    }
+                ]
+            }
+        }
+    },
+    "secondReponse": {
+        "answer": {
+            "messages": [
+                {
+                    "role": "user",
+                    "content": "Quero investir R$ 100 mil durante cinco anos, com uma rentabilidade de 12% ao ano."
+                },
+                {
+                    "role": "assistant",
+                    "content": "Entendi que você quer investir R$ 100.000,00 por 5 anos, com uma rentabilidade anual de 12 %. Para oferecer uma simulação mais útil, preciso de alguns detalhes extras:\n\n1. **Como será a composição da rentabilidade?**  \n   - Anual (juros compostos uma vez por ano)?  \n   - Mensal ou outro período (caso queira mais detalhes de fluxo)?\n\n2. **Você pretende fazer aportes adicionais ao longo dos anos ou será apenas esse valor inicial?**\n\n3. **Há impostos ou taxas que devem ser considerados na rentabilidade final?**  \n   - Ex.: IR sobre renda fixa, taxas de custódia, etc.\n\n4. **Você gostaria de saber apenas o valor futuro (montante final), ou também detalhes de fluxo de caixa, distribuição de rendimentos, etc.?**\n\nCom essas informações, poderei mostrar como calcular o resultado esperado sem inventar números. Por favor, me informe os detalhes que considerar relevantes!"
+                },
+                {
+                    "role": "user",
+                    "content": "Juros Compostos, por enquanto somente esse valor, desconsidere impostos, eu gostaria dos detalhes"
+                },
+                {
+                    "role": "assistant",
+                    "content": "O saldo projetado ao fim do período é R$ 176.234,17."
+                },
+                {
+                    "role": "user",
+                    "content": "E se eu adicionar R$ 2 mil todos os meses?"
+                },
+                {
+                    "role": "assistant",
+                    "content": "O saldo projetado ao fim do período é R$ 336.916,71."
+                },
+                {
+                    "role": "user",
+                    "content": "Agora compare esse cenário com uma rentabilidade de 15% ao ano."
+                }
+            ]
+        },
+        "response": {
+            "status": "calculated",
+            "intent": "compare_scenarios",
+            "reply": "Comparação concluída. Scenario 1: saldo projetado R$ 336.916,71; Scenario 2: saldo projetado R$ 373.797,15.",
+            "scenarios": [
+                {
+                    "name": "Scenario 1",
+                    "initial_amount": 100000.0,
+                    "monthly_contribution": 2000.0,
+                    "annual_return_percent": 12.0,
+                    "years": 5,
+                    "total_invested": 220000.0,
+                    "final_balance": 336916.71,
+                    "total_return": 116916.71
+                },
+                {
+                    "name": "Scenario 2",
+                    "initial_amount": 100000.0,
+                    "monthly_contribution": 2000.0,
+                    "annual_return_percent": 15.0,
+                    "years": 5,
+                    "total_invested": 220000.0,
+                    "final_balance": 373797.15,
+                    "total_return": 153797.15
+                }
+            ]
+        }
+    }
+}
